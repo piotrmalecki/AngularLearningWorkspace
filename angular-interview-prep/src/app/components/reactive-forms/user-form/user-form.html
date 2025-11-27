@@ -1,0 +1,60 @@
+<div style="padding:20px;max-width:600px">
+  <h2>Reactive Forms Example</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" style="display:flex;flex-direction:column;gap:15px">
+
+    <div>
+      <label><strong>Name:</strong></label>
+      <input formControlName="name" type="text" style="width:100%;padding:8px;margin-top:5px;border:1px solid #ddd;border-radius:4px">
+      @if (submitted && userForm.get('name')?.invalid) {
+        <div style="color:red;font-size:0.85rem;margin-top:3px">Name is required (min 3 characters)</div>
+      }
+    </div>
+
+    <div>
+      <label><strong>Email:</strong></label>
+      <input formControlName="email" type="email" style="width:100%;padding:8px;margin-top:5px;border:1px solid #ddd;border-radius:4px">
+      @if (submitted && userForm.get('email')?.invalid) {
+        <div style="color:red;font-size:0.85rem;margin-top:3px">Valid email is required</div>
+      }
+    </div>
+
+    <div>
+      <label><strong>Age:</strong></label>
+      <input formControlName="age" type="number" style="width:100%;padding:8px;margin-top:5px;border:1px solid #ddd;border-radius:4px">
+      @if (submitted && userForm.get('age')?.invalid) {
+        <div style="color:red;font-size:0.85rem;margin-top:3px">Age must be between 18 and 120</div>
+      }
+    </div>
+
+    <div formGroupName="address" style="border:1px solid #eee;padding:10px;border-radius:4px">
+      <h4 style="margin-top:0">Address (Nested FormGroup)</h4>
+      <input formControlName="street" placeholder="Street" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ddd;border-radius:4px">
+      <input formControlName="city" placeholder="City" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ddd;border-radius:4px">
+      <input formControlName="zipCode" placeholder="Zip Code" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:4px">
+    </div>
+
+    <div>
+      <h4>Hobbies (FormArray)</h4>
+      @for (hobby of hobbies.controls; track $index) {
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input [formControl]="$any(hobby)" placeholder="Hobby" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:4px">
+          <button type="button" (click)="removeHobby($index)" style="padding:8px 12px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer">Remove</button>
+        </div>
+      }
+      <button type="button" (click)="addHobby()" style="padding:8px 16px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">Add Hobby</button>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button type="submit" style="padding:10px 20px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer;flex:1">Submit</button>
+      <button type="button" (click)="resetForm()" style="padding:10px 20px;background:#9E9E9E;color:white;border:none;border-radius:4px;cursor:pointer;flex:1">Reset</button>
+    </div>
+  </form>
+
+  @if (submitted && userForm.valid) {
+    <div style="margin-top:20px;padding:15px;background:#e8f5e9;border:1px solid #4CAF50;border-radius:4px">
+      <h4>Form Value (JSON):</h4>
+      <pre style="background:#f5f5f5;padding:10px;border-radius:4px;overflow-x:auto">{{ userForm.value | json }}</pre>
+    </div>
+  }
+</div>

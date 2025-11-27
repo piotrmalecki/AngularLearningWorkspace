@@ -1,0 +1,132 @@
+<div style="padding:20px">
+  <h2>RxJS & Observables Demo</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px">
+
+    <!-- Basic Observable -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>1. Basic Observable (of)</h3>
+      <button (click)="runBasicObservable()" style="padding:8px 16px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer">
+        Run Observable
+      </button>
+      <div style="margin-top:10px">
+        <strong>Values:</strong> {{ basicValues.join(', ') }}
+      </div>
+    </div>
+
+    <!-- Interval Observable -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>2. Interval Observable</h3>
+      <button (click)="runIntervalObservable()" style="padding:8px 16px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+        Start Interval
+      </button>
+      <div style="margin-top:10px">
+        <strong>Current:</strong> {{ intervalValue }}
+      </div>
+      <p style="font-size:0.85rem;color:#777">Emits 0-4 every second</p>
+    </div>
+
+    <!-- Subject -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>3. Subject (Multicast)</h3>
+      <button (click)="subscribeToSubject()" style="padding:8px 16px;background:#FF9800;color:white;border:none;border-radius:4px;cursor:pointer;margin-right:5px">
+        Subscribe
+      </button>
+      <button (click)="emitToSubject()" style="padding:8px 16px;background:#9C27B0;color:white;border:none;border-radius:4px;cursor:pointer">
+        Emit
+      </button>
+      <div style="margin-top:10px;max-height:100px;overflow-y:auto">
+        @for (msg of subjectMessages; track $index) {
+          <div style="font-size:0.85rem">{{ msg }}</div>
+        }
+      </div>
+    </div>
+
+    <!-- BehaviorSubject -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>4. BehaviorSubject</h3>
+      <button (click)="incrementBehavior()" style="padding:8px 16px;background:#00BCD4;color:white;border:none;border-radius:4px;cursor:pointer">
+        Increment
+      </button>
+      <div style="margin-top:10px">
+        <strong>Current Value:</strong> {{ behaviorValue }}
+      </div>
+      <p style="font-size:0.85rem;color:#666">Always has a value</p>
+    </div>
+
+    <!-- ReplaySubject -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>5. ReplaySubject(3)</h3>
+      <button (click)="emitToReplay()" style="padding:8px 16px;background:#E91E63;color:white;border:none;border-radius:4px;cursor:pointer;margin-right:5px">
+        Emit
+      </button>
+      <button (click)="subscribeToReplay()" style="padding:8px 16px;background:#673AB7;color:white;border:none;border-radius:4px;cursor:pointer">
+        Subscribe
+      </button>
+      <div style="margin-top:10px;max-height:80px;overflow-y:auto;font-size:0.85rem">
+        @for (msg of replayMessages; track $index) {
+          <div>{{ msg }}</div>
+        }
+      </div>
+    </div>
+
+    <!-- Operators -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>6. Operators (filter, map, take)</h3>
+      <button (click)="runOperators()" style="padding:8px 16px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+        Run Pipeline
+      </button>
+      <div style="margin-top:10px">
+        <strong>Results:</strong> {{ operatorResults.join(', ') }}
+      </div>
+      <p style="font-size:0.85rem;color:#666">Even numbers, squared, first 3</p>
+    </div>
+
+  </div>
+
+  <!-- Search with debounce -->
+  <div style="margin-top:20px;border:1px solid #ddd;padding:15px;border-radius:8px">
+    <h3>7. Search with debounceTime & distinctUntilChanged</h3>
+    <input
+      #searchInput
+      type="text"
+      (input)="onSearch(searchInput.value)"
+      placeholder="Type to search (500ms debounce)..."
+      style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;font-size:1rem">
+    <div style="margin-top:10px;max-height:150px;overflow-y:auto">
+      @for (result of searchResults; track $index) {
+        <div style="padding:5px;border-bottom:1px solid #eee">{{ result }}</div>
+      }
+    </div>
+  </div>
+
+  <!-- switchMap vs mergeMap -->
+  <div style="margin-top:20px;border:1px solid #ddd;padding:15px;border-radius:8px">
+    <h3>8. switchMap vs mergeMap</h3>
+    <p style="color:#666">Open browser console to see the difference:</p>
+    <button (click)="switchMapDemo()" style="padding:8px 16px;background:#FF5722;color:white;border:none;border-radius:4px;cursor:pointer;margin-right:10px">
+      switchMap Demo
+    </button>
+    <button (click)="mergeMapDemo()" style="padding:8px 16px;background:#607D8B;color:white;border:none;border-radius:4px;cursor:pointer">
+      mergeMap Demo
+    </button>
+    <ul style="margin-top:10px;font-size:0.9rem">
+      <li><strong>switchMap:</strong> Cancels previous inner observable when new value arrives</li>
+      <li><strong>mergeMap:</strong> Runs all inner observables concurrently</li>
+    </ul>
+  </div>
+
+  <!-- Key Concepts -->
+  <div style="margin-top:20px;padding:15px;background:#f0f9ff;border:1px solid #2196F3;border-radius:8px">
+    <h4>🎯 Key RxJS Concepts:</h4>
+    <ul>
+      <li><strong>Observable:</strong> Lazy stream of values over time</li>
+      <li><strong>Subject:</strong> Acts as both Observable and Observer (multicast)</li>
+      <li><strong>BehaviorSubject:</strong> Stores current value, emits to new subscribers</li>
+      <li><strong>ReplaySubject:</strong> Buffers N values, replays to new subscribers</li>
+      <li><strong>Operators:</strong> Transform streams (map, filter, debounceTime, etc.)</li>
+      <li><strong>takeUntil:</strong> Unsubscribe pattern using destroy$ subject</li>
+      <li><strong>async pipe:</strong> Preferred - auto subscribes/unsubscribes in template</li>
+    </ul>
+  </div>
+</div>

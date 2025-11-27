@@ -1,0 +1,63 @@
+<div style="padding:20px">
+  <h2>Lifecycle Hooks Demo</h2>
+  <p><em>Watch the console and log panel to see hook execution order</em></p>
+
+  <div style="margin:15px 0;padding:15px;background:#fff3e0;border:1px solid #ff9800;border-radius:8px">
+    <h3>Test Input Changes</h3>
+    <input
+      #inputBox
+      type="text"
+      [(ngModel)]="inputValue"
+      placeholder="Type to trigger ngOnChanges..."
+      style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;margin-bottom:10px">
+    <p><strong>Current Input:</strong> {{ inputValue }}</p>
+  </div>
+
+  <div style="display:flex;gap:10px;margin:15px 0">
+    <button (click)="triggerChangeDetection()"
+            style="padding:10px 20px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer">
+      Trigger Change Detection
+    </button>
+    <button (click)="clearLogs()"
+            style="padding:10px 20px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer">
+      Clear Logs
+    </button>
+  </div>
+
+  <div style="border:1px solid #ddd;padding:15px;border-radius:8px;background:#f5f5f5">
+    <h3>Lifecycle Log (Last 20 events)</h3>
+    <div style="max-height:400px;overflow-y:auto;font-family:monospace;font-size:0.85rem">
+      @for (log of logs; track $index) {
+        <div style="padding:4px;border-bottom:1px solid #ddd">{{ log }}</div>
+      }
+      @empty {
+        <p style="color:#999">No logs yet. Interact with the component to see lifecycle hooks.</p>
+      }
+    </div>
+  </div>
+
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:8px">
+    <h4>📘 Lifecycle Hook Order & Use Cases:</h4>
+    <ol style="line-height:1.8">
+      <li><strong>Constructor:</strong> Dependency injection, don't do heavy work here</li>
+      <li><strong>ngOnChanges:</strong> Called when @Input properties change (before ngOnInit)</li>
+      <li><strong>ngOnInit:</strong> Initialize component, fetch data, set up subscriptions</li>
+      <li><strong>ngDoCheck:</strong> Custom change detection (use sparingly, performance cost)</li>
+      <li><strong>ngAfterContentInit:</strong> After ng-content projection (once)</li>
+      <li><strong>ngAfterContentChecked:</strong> After content checked (every CD cycle)</li>
+      <li><strong>ngAfterViewInit:</strong> After component view initialized (access @ViewChild)</li>
+      <li><strong>ngAfterViewChecked:</strong> After view checked (every CD cycle)</li>
+      <li><strong>ngOnDestroy:</strong> Cleanup: unsubscribe, clear timers, remove listeners</li>
+    </ol>
+  </div>
+
+  <div style="margin-top:15px;padding:15px;background:#fff9c4;border:1px solid #fbc02d;border-radius:8px">
+    <h4>⚠️ Common Pitfalls:</h4>
+    <ul>
+      <li>Don't modify data in <code>ngAfterViewChecked</code> or <code>ngAfterContentChecked</code> (causes ExpressionChangedAfterItHasBeenCheckedError)</li>
+      <li>Always implement <code>ngOnDestroy</code> to clean up subscriptions</li>
+      <li><code>ngDoCheck</code> runs on every change detection - use carefully</li>
+      <li>Access <code>@ViewChild</code> only in/after <code>ngAfterViewInit</code></li>
+    </ul>
+  </div>
+</div>

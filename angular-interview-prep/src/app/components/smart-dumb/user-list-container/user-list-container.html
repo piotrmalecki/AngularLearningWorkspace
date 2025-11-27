@@ -1,0 +1,16 @@
+<div style="padding:20px">
+  <h2>Smart/Dumb Pattern - User List</h2>
+  <p><strong>Smart Container:</strong> Fetches data, handles business logic</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:15px">
+    @for (user of users; track user.id) {
+      <app-user-card [user]="user" (select)="onSelect($event)"></app-user-card>
+    }
+  </div>
+
+  @if (selected) {
+    <div style="margin-top:20px;padding:10px;background:#f0f9ff;border-radius:6px">
+      <strong>Selected:</strong> {{ selected.name }} ({{ selected.email }})
+    </div>
+  }
+</div>

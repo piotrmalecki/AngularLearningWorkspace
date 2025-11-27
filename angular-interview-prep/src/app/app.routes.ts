@@ -1,0 +1,40 @@
+import { Routes } from '@angular/router';
+import { Home } from './components/home/home';
+import { UserListContainer } from './components/smart-dumb/user-list-container/user-list-container';
+import { ContentDemo } from './components/content-projection/content-demo/content-demo';
+import { Parent } from './components/viewchild/parent/parent';
+import { DirectivesDemo } from './components/directives/directives-demo/directives-demo';
+import { UserForm } from './components/reactive-forms/user-form/user-form';
+import { ChangeDetectionDemo } from './components/change-detection/change-detection-demo/change-detection-demo';
+import { NgzoneDemo } from './components/ngzone/ngzone-demo/ngzone-demo';
+import { ProtectedPage } from './components/guards/protected-page/protected-page';
+import { DiDemo } from './components/di/di-demo/di-demo';
+import { RxjsDemo } from './components/rxjs/rxjs-demo/rxjs-demo';
+import { LifecycleDemo } from './components/lifecycle/lifecycle-demo/lifecycle-demo';
+import { PipesDemo } from './components/pipes/pipes-demo/pipes-demo';
+import { HttpDemo } from './components/http/http-demo/http-demo';
+import { StateDemo } from './components/state/state-demo/state-demo';
+import { TemplatesDemo } from './components/templates/templates-demo/templates-demo';
+import { PerformanceDemo } from './components/performance/performance-demo/performance-demo';
+import { authGuard } from './guards/auth-guard';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'smart-dumb', component: UserListContainer },
+  { path: 'content-projection', component: ContentDemo },
+  { path: 'viewchild', component: Parent },
+  { path: 'directives', component: DirectivesDemo },
+  { path: 'reactive-forms', component: UserForm },
+  { path: 'change-detection', component: ChangeDetectionDemo },
+  { path: 'ngzone', component: NgzoneDemo },
+  { path: 'protected', component: ProtectedPage, canActivate: [authGuard] },
+  { path: 'di', component: DiDemo },
+  { path: 'rxjs', component: RxjsDemo },
+  { path: 'lifecycle', component: LifecycleDemo },
+  { path: 'pipes', component: PipesDemo },
+  { path: 'http', component: HttpDemo },
+  { path: 'state', component: StateDemo },
+  { path: 'templates', component: TemplatesDemo },
+  { path: 'performance', component: PerformanceDemo },
+  { path: '**', redirectTo: '' }
+];

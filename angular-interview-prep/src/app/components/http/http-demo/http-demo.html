@@ -1,0 +1,110 @@
+<div style="padding:20px">
+  <h2>HTTP Client Demo (Mock API)</h2>
+
+  @if (loading) {
+    <div style="padding:15px;background:#fff3e0;border:1px solid #ff9800;border-radius:4px;margin-bottom:15px">
+      ⏳ Loading...
+    </div>
+  }
+
+  @if (error) {
+    <div style="padding:15px;background:#ffebee;border:1px solid #f44336;border-radius:4px;margin-bottom:15px">
+      ❌ {{ error }}
+    </div>
+  }
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+    <!-- Posts List (GET) -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>GET /posts</h3>
+      <button (click)="loadPosts()" [disabled]="loading"
+              style="padding:8px 16px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer;margin-bottom:15px">
+        Refresh Posts
+      </button>
+
+      <div style="max-height:400px;overflow-y:auto">
+        @for (post of posts; track post.id) {
+          <div style="border:1px solid #eee;padding:10px;margin-bottom:10px;border-radius:4px">
+            <div style="display:flex;justify-content:space-between;align-items:start">
+              <div style="flex:1">
+                <h4 style="margin:0 0 5px 0">{{ post.title }}</h4>
+                <p style="margin:0;color:#666;font-size:0.9rem">{{ post.body }}</p>
+              </div>
+              <div style="display:flex;gap:5px;margin-left:10px">
+                <button (click)="loadPost(post.id)"
+                        style="padding:5px 10px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer;font-size:0.85rem">
+                  View
+                </button>
+                <button (click)="deletePost(post.id)" [disabled]="loading"
+                        style="padding:5px 10px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer;font-size:0.85rem">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Create Post (POST) -->
+    <div>
+      <div style="border:1px solid #ddd;padding:15px;border-radius:8px;margin-bottom:20px">
+        <h3>POST /posts</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <input
+            type="text"
+            [(ngModel)]="newPost.title"
+            placeholder="Post title..."
+            style="padding:10px;border:1px solid #ddd;border-radius:4px">
+
+          <textarea
+            [(ngModel)]="newPost.body"
+            placeholder="Post content..."
+            rows="4"
+            style="padding:10px;border:1px solid #ddd;border-radius:4px;resize:vertical"></textarea>
+
+          <button (click)="createPost()" [disabled]="loading"
+                  style="padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+            Create Post
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Post Detail (GET by ID) -->
+      @if (selectedPost) {
+        <div style="border:1px solid #ddd;padding:15px;border-radius:8px;background:#f0f9ff">
+          <h3>GET /posts/{{ selectedPost.id }}</h3>
+          <div style="padding:15px;background:white;border-radius:4px">
+            <h4 style="margin-top:0;color:#2196F3">{{ selectedPost.title }}</h4>
+            <p style="color:#666">{{ selectedPost.body }}</p>
+            <div style="font-size:0.85rem;color:#999">
+              <strong>ID:</strong> {{ selectedPost.id }} |
+              <strong>User ID:</strong> {{ selectedPost.userId }}
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- HTTP Concepts -->
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:8px">
+    <h4>🌐 HTTP Client Concepts:</h4>
+    <ul>
+      <li><strong>HttpClient:</strong> Angular's HTTP service (import from @angular/common/http)</li>
+      <li><strong>Observables:</strong> All HTTP methods return Observables (lazy, cancellable)</li>
+      <li><strong>Methods:</strong> get(), post(), put(), patch(), delete()</li>
+      <li><strong>Error Handling:</strong> Use catchError operator or error callback in subscribe</li>
+      <li><strong>Interceptors:</strong> Middleware for adding auth tokens, logging, retry logic</li>
+      <li><strong>Typed Responses:</strong> Use interfaces for type safety</li>
+      <li><strong>RxJS Operators:</strong> map, catchError, retry, tap, switchMap</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:15px;padding:15px;background:#fff3e0;border:1px solid #ff9800;border-radius:8px">
+    <h4>📝 Interceptor Pattern:</h4>
+    <p style="font-size:0.9rem">Interceptors add headers, handle errors, and log HTTP requests globally.</p>
+    <p style="font-size:0.85rem;color:#666">Check Angular docs for HttpInterceptor implementation examples.</p>
+  </div>
+</div>

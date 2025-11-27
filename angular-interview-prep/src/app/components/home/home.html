@@ -1,0 +1,156 @@
+<div style="padding:20px;max-width:1200px;margin:0 auto">
+  <h1 style="color:#1976D2">Angular Interview Prep 🚀</h1>
+  <p style="font-size:1.1rem;color:#666">Comprehensive examples of key Angular concepts for interview preparation</p>
+
+  <div style="margin:20px 0;padding:15px;background:#f0f9ff;border:1px solid #2196F3;border-radius:6px">
+    <h3 style="margin-top:0">Authentication Status:
+      @if (isAuthenticated) {
+        <span style="color:#4CAF50">✓ Logged In</span>
+      } @else {
+        <span style="color:#f44336">✗ Not Logged In</span>
+      }
+    </h3>
+    <div style="display:flex;gap:10px">
+      <button (click)="login()" [disabled]="isAuthenticated"
+              style="padding:8px 16px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+        Login
+      </button>
+      <button (click)="logout()" [disabled]="!isAuthenticated"
+              style="padding:8px 16px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:30px">
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#2196F3;margin-top:0">📦 Smart/Dumb Pattern</h3>
+      <p>Container vs Presentational components with proper data flow</p>
+      <a routerLink="/smart-dumb" style="padding:8px 16px;background:#2196F3;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#4CAF50;margin-top:0">🎯 Content Projection</h3>
+      <p>Single and multi-slot ng-content examples</p>
+      <a routerLink="/content-projection" style="padding:8px 16px;background:#4CAF50;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#FF9800;margin-top:0">👁️ ViewChild</h3>
+      <p>Access child components and DOM elements</p>
+      <a routerLink="/viewchild" style="padding:8px 16px;background:#FF9800;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#9C27B0;margin-top:0">✨ Custom Directives</h3>
+      <p>Attribute and structural directive examples</p>
+      <a routerLink="/directives" style="padding:8px 16px;background:#9C27B0;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#00BCD4;margin-top:0">📝 Reactive Forms</h3>
+      <p>FormBuilder, validators, FormArray examples</p>
+      <a routerLink="/reactive-forms" style="padding:8px 16px;background:#00BCD4;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#E91E63;margin-top:0">🔄 Change Detection</h3>
+      <p>ChangeDetectorRef & OnPush strategy</p>
+      <a routerLink="/change-detection" style="padding:8px 16px;background:#E91E63;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#FF5722;margin-top:0">⚡ NgZone</h3>
+      <p>Control Angular change detection zone</p>
+      <a routerLink="/ngzone" style="padding:8px 16px;background:#FF5722;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#607D8B;margin-top:0">🔒 Route Guards</h3>
+      <p>CanActivate guard implementation</p>
+      <a routerLink="/protected" style="padding:8px 16px;background:#607D8B;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#3F51B5;margin-top:0">💉 Dependency Injection</h3>
+      <p>useFactory, useValue, multi:true</p>
+      <a routerLink="/di" style="padding:8px 16px;background:#3F51B5;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#009688;margin-top:0">🔄 RxJS Observables</h3>
+      <p>Subjects, operators, and reactive patterns</p>
+      <a routerLink="/rxjs" style="padding:8px 16px;background:#009688;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#795548;margin-top:0">♻️ Lifecycle Hooks</h3>
+      <p>All 8 component lifecycle methods</p>
+      <a routerLink="/lifecycle" style="padding:8px 16px;background:#795548;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#FF6F00;margin-top:0">🔧 Pipes</h3>
+      <p>Built-in and custom pipes (pure/impure)</p>
+      <a routerLink="/pipes" style="padding:8px 16px;background:#FF6F00;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#00897B;margin-top:0">🌐 HTTP Client</h3>
+      <p>API calls and error handling</p>
+      <a routerLink="/http" style="padding:8px 16px;background:#00897B;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#512DA8;margin-top:0">📊 State Management</h3>
+      <p>Service-based reactive state with BehaviorSubject</p>
+      <a routerLink="/state" style="padding:8px 16px;background:#512DA8;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#C2185B;margin-top:0">📄 Template Syntax</h3>
+      <p>Bindings, references, and directives</p>
+      <a routerLink="/templates" style="padding:8px 16px;background:#C2185B;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+      <h3 style="color:#D32F2F;margin-top:0">⚡ Performance</h3>
+      <p>trackBy, OnPush, and optimization</p>
+      <a routerLink="/performance" style="padding:8px 16px;background:#D32F2F;color:white;text-decoration:none;border-radius:4px;display:inline-block">
+        View Demo →
+      </a>
+    </div>
+
+  </div>
+</div>

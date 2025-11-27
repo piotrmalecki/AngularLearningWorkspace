@@ -1,0 +1,22 @@
+<div style="padding:20px">
+  <h2>ViewChild & ViewChildren Examples</h2>
+
+  <div style="margin-bottom:15px">
+    <h3>@ViewChild(Component)</h3>
+    <app-child></app-child>
+    <div style="margin-top:10px">
+      <button (click)="callChildMethod()" style="padding:8px 16px;cursor:pointer;background:#2196F3;color:white;border:none;border-radius:4px">
+        Call Child Method
+      </button>
+      <p><strong>Parent received:</strong> {{ childMessage }}</p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <h3>@ViewChild(ElementRef)</h3>
+    <input #myInput type="text" placeholder="Type here..." style="padding:8px;border:1px solid #ddd;border-radius:4px;margin-right:10px">
+    <button (click)="focusInput()" style="padding:8px 16px;cursor:pointer;background:#4CAF50;color:white;border:none;border-radius:4px">
+      Focus Input
+    </button>
+  </div>
+</div>

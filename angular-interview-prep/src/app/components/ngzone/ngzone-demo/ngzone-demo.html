@@ -1,0 +1,40 @@
+<div style="padding:20px">
+  <h2>NgZone Demo</h2>
+  <p><em>Control when Angular runs change detection</em></p>
+
+  <div style="padding:15px;background:#f5f5f5;border-radius:4px;margin:15px 0">
+    <h3>Status:</h3>
+    <p><strong>Label:</strong> {{ label }}</p>
+    <p><strong>Progress:</strong> {{ progress }}%</p>
+    <div style="width:100%;background:#ddd;border-radius:4px;height:20px;overflow:hidden">
+      <div [style.width.%]="progress" style="height:100%;background:#4CAF50;transition:width 0.1s"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:400px">
+    <button (click)="runInsideZone()"
+            style="padding:10px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer">
+      Run Inside Zone (CD triggers on every tick)
+    </button>
+
+    <button (click)="runOutsideZone()"
+            style="padding:10px;background:#FF9800;color:white;border:none;border-radius:4px;cursor:pointer">
+      Run Outside Zone (No CD until re-enter)
+    </button>
+
+    <button (click)="runHeavyTask()"
+            style="padding:10px;background:#9C27B0;color:white;border:none;border-radius:4px;cursor:pointer">
+      Heavy Task Outside Zone
+    </button>
+  </div>
+
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:4px">
+    <h4>NgZone Use Cases:</h4>
+    <ul>
+      <li><strong>runOutsideAngular():</strong> Run code without triggering CD (performance optimization)</li>
+      <li><strong>run():</strong> Re-enter Angular zone and trigger CD</li>
+      <li>Use for: WebSocket handlers, third-party lib callbacks, heavy computations</li>
+      <li>Benefits: Reduces unnecessary change detection cycles</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div style="padding:20px">
+  <h2>Performance Optimization</h2>
+  <p><em>This component uses OnPush change detection</em></p>
+
+  <div style="display:flex;gap:10px;margin-bottom:20px">
+    <button (click)="addItemGood()"
+            style="padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+      Add Item (with trackBy)
+    </button>
+    <button (click)="shuffleItems()"
+            style="padding:10px 20px;background:#FF9800;color:white;border:none;border-radius:4px;cursor:pointer">
+      Shuffle
+    </button>
+    <button (click)="reset()"
+            style="padding:10px 20px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer">
+      Reset
+    </button>
+  </div>
+
+  <div style="border:1px solid #ddd;padding:15px;border-radius:8px;margin-bottom:20px">
+    <h3>Items ({{ items.length }}) - With trackBy</h3>
+    <div style="max-height:300px;overflow-y:auto;background:#f5f5f5;padding:10px;border-radius:4px">
+      @for (item of items; track trackById($index, item)) {
+        <div style="padding:5px;border-bottom:1px solid #ddd">
+          ID: {{ item.id }} - {{ item.name }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:8px">
+    <h4>🚀 Performance Optimization Techniques:</h4>
+    <ul>
+      <li><strong>trackBy:</strong> Helps Angular track items by identity, avoiding unnecessary re-renders</li>
+      <li><strong>OnPush Change Detection:</strong> Only checks component when inputs change or events fire</li>
+      <li><strong>Pure Pipes:</strong> Cached based on input, only recalculate when inputs change</li>
+      <li><strong>Lazy Loading:</strong> Load feature modules on-demand to reduce initial bundle size</li>
+      <li><strong>Virtual Scrolling:</strong> Only render visible items in long lists (CDK)</li>
+      <li><strong>Preloading Strategies:</strong> PreloadAllModules, custom preload strategies</li>
+      <li><strong>Web Workers:</strong> Offload heavy computation to background threads</li>
+      <li><strong>Memoization:</strong> Cache expensive computations</li>
+      <li><strong>Detach Change Detector:</strong> Manual control with ChangeDetectorRef</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:15px;padding:15px;background:#fff3e0;border:1px solid #ff9800;border-radius:8px">
+    <h4>💡 Best Practices:</h4>
+    <ul>
+      <li>Always use <code>trackBy</code> with *ngFor for dynamic lists</li>
+      <li>Use <code>OnPush</code> for presentational components</li>
+      <li>Prefer <code>async</code> pipe over manual subscription</li>
+      <li>Use pure pipes for transformations</li>
+      <li>Lazy load feature modules</li>
+      <li>Use Angular DevTools to profile performance</li>
+      <li>Measure with Lighthouse and Chrome DevTools</li>
+    </ul>
+  </div>
+</div>

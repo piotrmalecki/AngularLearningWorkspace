@@ -1,0 +1,111 @@
+<div style="padding:20px">
+  <h2>Pipes Demo (Built-in & Custom)</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px">
+
+    <!-- Date Pipe -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>DatePipe</h3>
+      <p><strong>Default:</strong> {{ today | date }}</p>
+      <p><strong>Short:</strong> {{ today | date:'short' }}</p>
+      <p><strong>Full:</strong> {{ today | date:'full' }}</p>
+      <p><strong>Custom:</strong> {{ today | date:'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+
+    <!-- Currency Pipe -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>CurrencyPipe</h3>
+      <p><strong>USD:</strong> {{ price | currency:'USD' }}</p>
+      <p><strong>EUR:</strong> {{ price | currency:'EUR' }}</p>
+      <p><strong>GBP:</strong> {{ price | currency:'GBP':'symbol':'1.0-0' }}</p>
+    </div>
+
+    <!-- Percent Pipe -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>PercentPipe</h3>
+      <p><strong>Default:</strong> {{ percentage | percent }}</p>
+      <p><strong>2 decimals:</strong> {{ percentage | percent:'1.2-2' }}</p>
+    </div>
+
+    <!-- Text Pipes -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>Text Pipes</h3>
+      <p><strong>Original:</strong> {{ text }}</p>
+      <p><strong>Uppercase:</strong> {{ text | uppercase }}</p>
+      <p><strong>Lowercase:</strong> {{ text | lowercase }}</p>
+    </div>
+
+    <!-- JSON Pipe -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px">
+      <h3>JsonPipe</h3>
+      <pre style="background:#f5f5f5;padding:10px;border-radius:4px;overflow-x:auto">{{ user | json }}</pre>
+    </div>
+
+    <!-- Custom Pure Pipe -->
+    <div style="border:1px solid #ddd;padding:15px;border-radius:8px;background:#e8f5e9">
+      <h3>Custom Pure Pipe (exponential)</h3>
+      <p><strong>{{ number }}^{{ exponent }} =</strong> {{ number | exponential:exponent }}</p>
+      <div style="margin-top:10px">
+        <input type="number" [(ngModel)]="number" style="width:80px;padding:5px;margin-right:5px">
+        <input type="number" [(ngModel)]="exponent" style="width:80px;padding:5px">
+      </div>
+      <p style="font-size:0.85rem;color:#666;margin-top:10px">
+        ✓ Pure pipe: cached, only recalculates when input changes
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Impure Pipe Demo -->
+  <div style="margin-top:20px;border:1px solid #ddd;padding:15px;border-radius:8px;background:#fff3e0">
+    <h3>Impure Pipe Demo (impureFilter)</h3>
+    <p style="color:#777">Open console to see pipe execution frequency</p>
+
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Search items..."
+      style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;margin-bottom:10px">
+
+    <button (click)="addItem()" style="padding:8px 16px;background:#FF9800;color:white;border:none;border-radius:4px;cursor:pointer;margin-right:10px">
+      Add Random Item
+    </button>
+    <button (click)="triggerCD()" style="padding:8px 16px;background:#9C27B0;color:white;border:none;border-radius:4px;cursor:pointer">
+      Trigger CD
+    </button>
+
+    <div style="margin-top:15px">
+      <strong>Filtered Items (Impure Pipe):</strong>
+      <ul>
+        @for (item of items | impureFilter:searchTerm; track item.name) {
+          <li>{{ item.name }}</li>
+        }
+      </ul>
+    </div>
+
+    <p style="font-size:0.85rem;color:#d84315;margin-top:10px">
+      ⚠️ Impure pipe: runs on EVERY change detection cycle (performance impact)
+    </p>
+  </div>
+
+  <!-- Chaining Pipes -->
+  <div style="margin-top:20px;border:1px solid #ddd;padding:15px;border-radius:8px">
+    <h3>Chaining Pipes</h3>
+    <p><strong>Original:</strong> {{ text }}</p>
+    <p><strong>Lowercase + slice:</strong> {{ text | lowercase | slice:0:10 }}</p>
+    <p><strong>Date + uppercase:</strong> {{ today | date:'EEEE' | uppercase }}</p>
+  </div>
+
+  <!-- Key Concepts -->
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:8px">
+    <h4>🎯 Pipe Concepts:</h4>
+    <ul>
+      <li><strong>Pure Pipes (default):</strong> Only called when input reference changes. Cached for performance.</li>
+      <li><strong>Impure Pipes (pure: false):</strong> Called on every change detection. Use sparingly!</li>
+      <li><strong>Built-in Pipes:</strong> date, currency, percent, json, uppercase, lowercase, slice, async</li>
+      <li><strong>Custom Pipes:</strong> Implement PipeTransform interface</li>
+      <li><strong>Chaining:</strong> Combine multiple pipes with | operator</li>
+      <li><strong>async Pipe:</strong> Auto-subscribes to Observables/Promises and unsubscribes on destroy</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div style="padding:20px">
+  <h2>Dependency Injection Demo</h2>
+  <p><em>useFactory, useValue, multi:true providers</em></p>
+
+  <div style="padding:15px;background:#f5f5f5;border-radius:4px;margin:15px 0">
+    <h3>Activity Log:</h3>
+    @for (log of logs; track $index) {
+      <div style="padding:5px;border-bottom:1px solid #ddd">{{ log }}</div>
+    }
+    @empty {
+      <p style="color:#999">No activity yet</p>
+    }
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:400px">
+    <button (click)="testLoggers()"
+            style="padding:10px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer">
+      Test Multi-Provider Loggers
+    </button>
+
+    <button (click)="getUserCount()"
+            style="padding:10px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer">
+      Get User Count (Service)
+    </button>
+  </div>
+
+  <div style="margin-top:20px;padding:15px;background:#fff3e0;border:1px solid #ff9800;border-radius:4px">
+    <h4>DI Concepts Demonstrated:</h4>
+    <ul>
+      <li><strong>useValue:</strong> Provide existing object (consoleLogger)</li>
+      <li><strong>useFactory:</strong> Create instance via factory function (fileLogger)</li>
+      <li><strong>multi: true:</strong> Multiple providers for same token (array injection)</li>
+      <li><strong>InjectionToken:</strong> Type-safe token for non-class dependencies</li>
+      <li>Check <code>logger.providers.ts</code> and <code>app.config.ts</code> for setup</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:20px;padding:15px;background:#e3f2fd;border:1px solid #2196F3;border-radius:4px">
+    <h4>📝 Check Browser Console</h4>
+    <p>When you click "Test Multi-Provider Loggers", both loggers write to the console with different prefixes:</p>
+    <ul>
+      <li>[ConsoleLogger] - from useValue provider</li>
+      <li>[FileLogger] - from useFactory provider</li>
+    </ul>
+  </div>
+</div>
